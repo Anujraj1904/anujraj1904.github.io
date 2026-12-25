@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f3eb">
+<meta name="description" content="Electronics projects, prototype notes, photos and videos by Anuj Raj.">
+<title>Electronics Gallery | Anuj Raj</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script src="../script.js" defer></script>
+<script src="../gallery.js" defer></script>
+</head>
+<body>
+<canvas id="blueprint-motion" aria-hidden="true"></canvas>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header" id="top">
+<div class="container nav">
+<a class="brand" href="../index.html" aria-label="Anuj Raj home"><span class="mark">AR</span><i>/</i><span>Anuj Raj</span></a>
+<button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navlinks"><span></span><span></span><span></span></button>
+<nav id="navlinks" aria-label="Main navigation"><a href="../index.html" class="">Home</a><a href="../about/index.html" class="">About</a><a href="../projects/index.html" class="">Projects</a><a href="../gallery/index.html" class="current" aria-current="page">Gallery</a><a href="../experience/index.html" class="">Experience</a><a href="../skills/index.html" class="">Skills</a><a href="../credentials/index.html" class="">Credentials</a><a href="../contact/index.html" class="nav-contact ">Contact</a><a href="../assets/anuj-raj-resume.pdf" download>Résumé</a></nav>
+</div>
+</header>
+<main id="main">
+<section class="gallery-hero"><div class="container gallery-hero-inner"><div><p class="kicker">HARDWARE & EXPERIMENTS</p><h1>Electronics <span>gallery.</span></h1><p>A dedicated place for my experiments, prototypes, circuits and project demonstrations.</p><div class="actions"><a class="btn primary" href="#media">Browse gallery</a><a class="btn secondary" href="#project-notebook">Explore project notebook</a></div></div><div class="gallery-hero-art tilt" aria-hidden="true"><div class="gallery-chip"><span>µC</span><small>EMBEDDED</small></div><div class="gallery-trace trace-a"></div><div class="gallery-trace trace-b"></div></div></div></section>
+<section id="media" class="section container"><div class="section-head"><div><p class="kicker">PROJECT MEDIA</p><h2>Photos &amp; <span>videos.</span></h2><p>Real photographs and recordings from my electronics work will appear here as I document them.</p></div><div class="filters" aria-label="Gallery media filter"><button class="filter active" data-media="all" aria-pressed="true">All media</button><button class="filter" data-media="photo" aria-pressed="false">Photos</button><button class="filter" data-media="video" aria-pressed="false">Videos</button></div></div>
+<div id="media-grid" class="media-grid"></div><div id="media-empty" class="gallery-empty" role="status"><div class="gallery-empty-icon" aria-hidden="true"><span>▧</span><span>▷</span></div><h3 id="media-empty-title">The gallery is ready for future projects.</h3><p id="media-empty-copy">Project photos and demonstration videos will be added here. Until then, explore the documented prototype below.</p><a href="#project-notebook" class="btn secondary">View project notebook</a></div>
+</section>
+<section id="project-notebook" class="section band lab-section">
+<div class="container">
+<div class="section-head"><div><p class="kicker">PROJECT NOTEBOOK</p><h2>From signal to <span>solution.</span></h2><p>Exploring how real-world signals become meaningful actions.</p></div></div>
+<div class="lab-grid">
+<article class="lab-card">
+<div class="lab-photo"><img src="../assets/electronics-prototype.webp" alt="Illustrative Arduino board with gas sensor, flame sensor, breadboard and buzzer" loading="lazy" width="1440" height="900"><span>Illustrative prototype scene · not actual project photograph</span></div><div class="lab-info"><div class="project-type">EMBEDDED SYSTEMS PROJECT</div><h3>Gas Leakage & Fire Detection System</h3><p>Designed an Arduino-based monitoring prototype that reads gas and flame sensors and triggers buzzer and LED alerts when hazardous conditions are detected.</p><div class="tags"><span>Arduino UNO</span><span>MQ-2</span><span>Flame sensor</span><span>Embedded C</span></div><div class="signal-flow"><div>Sensors</div><span>→</span><div>Arduino</div><span>→</span><div>Alert</div></div><h4 class="detail-title">How the system is organized</h4><ul class="lab-list"><li><strong>Input:</strong> MQ-2 gas sensor and flame sensor monitor changing environmental conditions.</li><li><strong>Processing:</strong> Arduino UNO reads the sensor signals and evaluates programmed alert conditions.</li><li><strong>Output:</strong> A buzzer and LED provide a visible and audible warning in the prototype.</li><li><strong>Learning:</strong> Sensor interfacing, Embedded C, basic electronics and real-time control logic.</li></ul></div>
+</article>
+<aside class="lab-aside"><p class="kicker">INTERACTIVE DEMO</p><h3>Sensor logic simulator</h3><p>A simplified demonstration of the prototype's alert logic, not real sensor readings.</p><label for="gas">Gas level <output id="gas-val">20%</output></label><input id="gas" type="range" min="0" max="100" value="20"><label class="switch-line" for="flame">Simulated flame <input type="checkbox" id="flame"></label><div class="sensor-status" id="sensor-status" role="status"><span class="status-light"></span><div><strong id="status-title">Normal</strong><small id="status-copy">No simulated hazard detected.</small></div></div><p class="muted tiny">Demo uses an illustrative 60% gas threshold; not a calibrated or certified safety device.</p><button id="reset-lab" class="btn secondary full">Reset simulation</button></aside>
+</div>
+<div class="lab-notes"><article><h3>Embedded systems</h3><p>Arduino UNO, 8051 fundamentals, microcontroller input/output, sensor interfacing and Embedded C.</p></article><article><h3>Electronics</h3><p>Analog and digital electronics, digital logic, basic power electronics and semiconductor components.</p></article><article><h3>Communication</h3><p>Analog and digital communication, modulation techniques, antenna fundamentals and wireless communication basics.</p></article></div>
+</div>
+</section>
+</main><footer><div class="container footer"><a class="brand" href="../index.html"><span class="mark">AR</span><i>/</i><span>Anuj Raj</span></a><small>© <span id="year">2026</span> Anuj Raj</small><div class="footer-nav"><a href="../about/index.html">About</a><a href="../projects/index.html">Projects</a><a href="../contact/index.html">Contact</a><a href="#top">Back to top</a></div></div></footer>
+<dialog id="media-dialog" aria-labelledby="media-title"><div class="dialog-inner"><button class="dialog-close" aria-label="Close media">×</button><h2 id="media-title"></h2><div id="media-preview"></div><p id="media-description"></p></div></dialog>
+</body></html>

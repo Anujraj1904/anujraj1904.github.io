@@ -32,3 +32,9 @@ From the extracted folder, run `python -m http.server 8000` and visit http://loc
 - Contact uses a mailto link, copy email, LinkedIn, GitHub and résumé instead of server-side message collection. No private data or inbox is published.
 
 Check the résumé and credential links before publication, because the website and its files will be public.
+
+## Mobile/tablet and performance update
+- Responsive refinements are scoped to 1100px and below; desktop CSS, original content, and all previous URLs are retained.
+- Size-specific WebP hero/portrait/prototype images reduce downloads; full-size originals remain available.
+- Project/credential/gallery data is fetched only on pages that need it. Canvas sizes are allocated when sections become visible, and pointer tilt is scheduled once per frame.
+- For device review, use Chrome DevTools responsive mode at 320, 360, 390, 414, 600, 768, 820, 950, 1024 and 1100 px (also landscape). This release was checked through Live Server HTTP and JavaScript logic simulations; final device rendering must be checked after deployment.

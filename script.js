@@ -20,7 +20,8 @@ if(useCleanRoutes){
   }
  });
 }
-const contentPromise=fetch(new URL('content.json',document.currentScript.src)).then(r=>{if(!r.ok)throw new Error('Unable to load portfolio content');return r.json()}).then(r=>r.items);contentPromise.catch(()=>{});
+const needsContent=!!document.querySelector('#project-grid,#credential-grid,#media-grid,#live-project-total');
+const contentPromise=needsContent?fetch(new URL('content.json',siteRoot)).then(r=>{if(!r.ok)throw new Error('Unable to load portfolio content');return r.json()}).then(r=>r.items):Promise.resolve([]);contentPromise.catch(()=>{});
 let projectData=[];
 contentPromise.then(items=>{const total=document.getElementById('live-project-total');if(total)total.textContent=items.filter(i=>i.kind==='project').length}).catch(()=>{});
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
@@ -40,7 +41,9 @@ function createProject(p,index){
 if(grid){
 contentPromise.then(items=>{
 projectData=items.filter(x=>x.kind==='project');
-projectData.forEach((p,i)=>{const card=createProject(p,i);grid.append(card);if(mouse.matches&&!preferReduced.matches)bindTilt(card);});
+const fragment=document.createDocumentFragment();
+projectData.forEach((p,i)=>{const card=createProject(p,i);fragment.append(card);if(mouse.matches&&!preferReduced.matches)bindTilt(card);});
+grid.append(fragment);
 const filters=$$('.filter');let activeCategory='all';
 const search=$('#project-search'),count=$('#project-count'),empty=$('#project-empty');
 function updateProjects(){
@@ -49,7 +52,7 @@ function updateProjects(){
  count.textContent=shown+' of '+projectData.length+' projects';empty.hidden=shown!==0;
 }
 function setFilter(btn){activeCategory=btn.dataset.filter;filters.forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-pressed',String(x===btn))});updateProjects()}
-filters.forEach(btn=>btn.addEventListener('click',()=>setFilter(btn)));search.addEventListener('input',updateProjects);$('#clear-project-search').addEventListener('click',()=>{search.value='';setFilter(filters[0]);search.focus()});updateProjects();
+filters.forEach(btn=>btn.addEventListener('click',()=>setFilter(btn)));search.addEventListener('input',updateProjects);$('#clear-project-search').addEventListener('click',()=>{search.value='';setFilter(filters[0]);search.focus({preventScroll:true})});updateProjects();
 const dialog=$('#project-dialog');let previousFocus;
 function openProject(i,trigger){const p=projectData[i];if(!p)return;previousFocus=trigger;$('#dialog-title').textContent=p.name;$('#dialog-type').textContent=p.type;$('#dialog-desc').textContent=p.details||p.description;$('#dialog-tags').replaceChildren(...p.tags.map(tag=>el('span','',tag)));$('#dialog-highlights').replaceChildren(...(p.highlights||[]).map(item=>el('li','',item)));const link=$('#dialog-link');link.href=p.url;link.textContent='Visit website';const repo=$('#dialog-repo');repo.hidden=!p.repoUrl;if(p.repoUrl)repo.href=p.repoUrl;else repo.removeAttribute('href');dialog.showModal()}
 grid.addEventListener('click',e=>{const trigger=e.target.closest('button[data-project]');if(trigger)openProject(Number(trigger.dataset.project),trigger)});
@@ -67,8 +70,9 @@ if(!preferReduced.matches&&'IntersectionObserver' in window){
  $$('.reveal').forEach(e=>revealObserver.observe(e));
 }
 function bindTilt(card){
- card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--rx',((r.top+r.height/2-e.clientY)/r.height*5)+'deg');card.style.setProperty('--ry',((e.clientX-r.left-r.width/2)/r.width*5)+'deg')});
- card.addEventListener('pointerleave',()=>{card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
+ let frame=0,x=0,y=0;
+ card.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!frame)frame=requestAnimationFrame(()=>{frame=0;const r=card.getBoundingClientRect();if(!r.width||!r.height)return;card.style.setProperty('--rx',((r.top+r.height/2-y)/r.height*5)+'deg');card.style.setProperty('--ry',((x-r.left-r.width/2)/r.width*5)+'deg')})},{passive:true});
+ card.addEventListener('pointerleave',()=>{if(frame)cancelAnimationFrame(frame);frame=0;card.style.setProperty('--rx','0deg');card.style.setProperty('--ry','0deg')});
 }
 if(mouse.matches&&!preferReduced.matches)$$('.tilt').forEach(bindTilt);
 if('IntersectionObserver' in window){const anchors=$$('#navlinks a[href^="#"]');const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){anchors.forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-25% 0px -55% 0px'});anchors.forEach(a=>{const section=$(a.getAttribute('href'));if(section)observer.observe(section)})}
@@ -87,15 +91,15 @@ $('#copy-email')?.addEventListener('click',async()=>{try{await navigator.clipboa
  if(!seedCanvas)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const layers=[];
- let raf=0,lastFrame=0,dirty=true,observer;
+ let raf=0,lastFrame=0,observer;
  function add(canvas,kind,host){
   const ctx=canvas.getContext('2d');if(!ctx)return;
-  const layer={canvas,ctx,kind,host,visible:kind==='margin',w:0,h:0,paths:[],dpr:1};
+  const layer={canvas,ctx,kind,host,visible:kind==='margin',w:0,h:0,paths:[],dpr:1,dirty:true};
   layers.push(layer);
   if(host&&observer)observer.observe(host);
  }
  if('IntersectionObserver' in window){
-  observer=new IntersectionObserver(entries=>{for(const entry of entries){const layer=layers.find(l=>l.host===entry.target);if(layer)layer.visible=entry.isIntersecting;}},{rootMargin:'48px'});
+  observer=new IntersectionObserver(entries=>{for(const entry of entries){const layer=layers.find(l=>l.host===entry.target);if(layer){layer.visible=entry.isIntersecting;if(layer.visible)layer.dirty=true;}}},{rootMargin:'48px'});
  }
  add(seedCanvas,'margin');
  document.querySelectorAll('.hero,.gallery-hero,.contact-section,.about-grid, #deployment, #project-notebook').forEach(host=>{
@@ -151,8 +155,9 @@ $('#copy-email')?.addEventListener('click',async()=>{try{await navigator.clipboa
  function measure(layer){
   const {canvas,ctx,host,kind}=layer;
   const w=host?host.clientWidth:innerWidth,h=host?host.clientHeight:innerHeight;
-  if(w===layer.w&&h===layer.h)return;
-  layer.w=w;layer.h=h;layer.dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.5);
+  const dpr=Math.min(devicePixelRatio||1,innerWidth<700?1.25:1.5);
+  layer.dirty=false;if(w===layer.w&&h===layer.h&&dpr===layer.dpr)return;
+  layer.w=w;layer.h=h;layer.dpr=dpr;
   canvas.width=Math.max(1,Math.round(w*layer.dpr));canvas.height=Math.max(1,Math.round(h*layer.dpr));
   ctx.setTransform(layer.dpr,0,0,layer.dpr,0,0);
   layer.paths=routes(w,h,kind);
@@ -211,15 +216,14 @@ $('#copy-email')?.addEventListener('click',async()=>{try{await navigator.clipboa
   raf=0;if(reduced.matches||document.hidden)return;
   if(t-lastFrame>=33){
    lastFrame=t;
-   if(dirty){for(const layer of layers)measure(layer);dirty=false;}
-   for(const layer of layers)if(layer.visible||!observer)draw(layer,t);
+   for(const layer of layers){if(layer.visible||!observer){if(layer.dirty)measure(layer);draw(layer,t);}}
   }
   raf=requestAnimationFrame(tick);
  }
- function start(){if(!raf&&!reduced.matches&&!document.hidden){dirty=true;raf=requestAnimationFrame(tick);}}
+ function start(){if(!raf&&!reduced.matches&&!document.hidden){for(const layer of layers)layer.dirty=true;raf=requestAnimationFrame(tick);}}
  function stop(){if(raf)cancelAnimationFrame(raf);raf=0;for(const layer of layers)layer.ctx.clearRect(0,0,layer.w,layer.h);}
- window.addEventListener('resize',()=>{dirty=true},{passive:true});
- if('ResizeObserver' in window){const observer=new ResizeObserver(()=>{dirty=true});for(const l of layers)if(l.host)observer.observe(l.host);}
+ window.addEventListener('resize',()=>{for(const layer of layers)layer.dirty=true},{passive:true});
+ if('ResizeObserver' in window){const resizeObserver=new ResizeObserver(entries=>{for(const entry of entries){const layer=layers.find(l=>l.host===entry.target);if(layer)layer.dirty=true;}});for(const l of layers)if(l.host)resizeObserver.observe(l.host);}
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  reduced.addEventListener('change',()=>reduced.matches?stop():start());
  start();

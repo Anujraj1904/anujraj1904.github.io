@@ -1,6 +1,6 @@
 # Anuj Raj — GitHub Pages portfolio
 
-This static version retains the Engineer’s Notebook theme, original assets, projects, credentials and gallery simulator. It uses separate folder-based routes and an email-first contact page. No build step, Node.js, Cloudflare Worker, database, admin login, Turnstile or API is required. The original Cloudflare archive is not modified.
+This static version includes the approved ivory, teal and copper software/electronics redesign and retains the original projects, credentials and gallery simulator. It uses separate folder-based routes and an email-first contact page. No build step, Node.js, Cloudflare Worker, database, admin login, Turnstile or API is required. The original Cloudflare archive is not modified.
 
 ## Publish
 1. Sign into GitHub as Anujraj1904 (confirm your username).
@@ -25,7 +25,7 @@ From the extracted folder, run `python -m http.server 8000` and visit http://loc
 
 ## Edit
 - Each page lives in its own folder with index.html.
-- Shared style.css and script.js retain the original design and effects.
+- Shared style.css and script.js provide the redesigned layout and interaction effects.
 - Edit content.json for project listings, certificates and gallery items. Project slugs match the corresponding folders in projects/; update their index.html when editing case studies.
 - Add gallery photos/videos through content.json and the assets directory.
 - The static content is taken from the supplied seed file; live database changes are not included.
@@ -33,8 +33,8 @@ From the extracted folder, run `python -m http.server 8000` and visit http://loc
 
 Check the résumé and credential links before publication, because the website and its files will be public.
 
-## Mobile/tablet and performance update
-- Responsive refinements are scoped to 1100px and below; desktop CSS, original content, and all previous URLs are retained.
-- Size-specific WebP hero/portrait/prototype images reduce downloads; full-size originals remain available.
-- Project/credential/gallery data is fetched only on pages that need it. Canvas sizes are allocated when sections become visible, and pointer tilt is scheduled once per frame.
-- For device review, use Chrome DevTools responsive mode at 320, 360, 390, 414, 600, 768, 820, 950, 1024 and 1100 px (also landscape). This release was checked through Live Server HTTP and JavaScript logic simulations; final device rendering must be checked after deployment.
+## Responsive redesign
+- All 21 HTML documents retain their original relative routes, including the legacy gallery.html and twelve case-study pages.
+- New WebP hero and featured artwork derived from the approved concept; project previews are illustrative, not live screenshots.
+- CSS floating effects and pointer-controlled 3D motion replace the full-page canvas animation. Touch effects and reduced-motion preferences are supported.
+- Responsive layouts and optimized WebP assets avoid extra libraries and compilation.

@@ -44,3 +44,11 @@ Check the résumé and credential links before publication, because the website 
 - Added illustrative photography for web development, electronics and hosting; these are not photographs of personal equipment or live project screenshots.
 - Removed the requested Winter Internship experience and its specific certificate from the website; other professional roles, credentials and the supplied résumé PDF are unchanged.
 - Shared styles include responsive image cards, staggered viewport reveals, card depth, touch feedback and a scroll progress indicator. Animations respect reduced motion.
+
+## Final QA and performance pass (26 December 2026)
+- Retains the compact 4:3 portrait, existing design, animations, project pages, credentials and clean GitHub Pages routing.
+- Adds six smaller WebP variants with responsive source selection; original high-resolution files remain available. The six smaller variants total 148,338 bytes versus 275,212 bytes for the corresponding previous smaller/default assets (46.1% reduction for this asset comparison, not a measured whole-page speed gain).
+- Uses a single reveal observer, a precomputed project search index and a compositor-friendly scroll progress transform; updates the progress indicator when page height changes.
+- Tightens contact and navigation spacing at narrow widths, fixes menu dismissal/keyboard focus and modal scrolling, and supports gallery media type handling for future images and videos.
+- Local static audit: 21 pages, 510 local references, 16 authored image elements; no missing files, missing anchors, duplicate IDs, incorrect srcset widths or missing image dimensions found.
+- JavaScript syntax checks passed. Simulated DOM interaction testing passed for all 21 pages with motion enabled and reduced-motion mode. Live browser rendering and Lighthouse measurements could not be completed in the available environment; please verify visually after deployment.

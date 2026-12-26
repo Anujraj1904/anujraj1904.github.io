@@ -30,6 +30,7 @@ function el(tag,cls,text){const element=document.createElement(tag);if(cls)eleme
 function createProject(p,index){
  const card=el('article','project tilt');card.dataset.categories=p.categories.join(' ');
  const art=el('div','project-art');art.setAttribute('aria-hidden','true');art.style.setProperty('--accent',p.accent);art.style.setProperty('--project-color',p.color);
+ const photo=el('img','project-photo');photo.alt='';photo.loading='lazy';photo.decoding='async';photo.width=640;photo.height=440;const imageMap={'myprofunnels':'featured-myprofunnels.webp','tavcorp':'featured-tavcorp.webp','ngo-helper':'featured-ngo-helper.webp'};photo.src=new URL('assets/'+(imageMap[p.slug]||(p.categories.includes('fullstack')?'hosting-infrastructure.webp':'web-development.webp')),siteRoot).href;art.append(photo);
  
  const window=el('div','mini-window'),bar=el('div','window-bar');[0,1,2].forEach(()=>bar.append(el('i')));
  bar.append(el('span','',new URL(p.url).host));window.append(bar);
@@ -86,7 +87,7 @@ $('#copy-email')?.addEventListener('click',async()=>{try{await navigator.clipboa
 
 if('IntersectionObserver' in window){
  const motionObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>target.classList.toggle('motion-paused',!isIntersecting)));
- $$('.hero-art,.gallery-hero-art').forEach(node=>motionObserver.observe(node));
+ $$('.hero-art,.gallery-hero-art,.hero-copy').forEach(node=>motionObserver.observe(node));
 }
 const credentialGrid=document.getElementById('credential-grid');
 if(credentialGrid){contentPromise.then(items=>{
@@ -100,3 +101,35 @@ if(credentialGrid){contentPromise.then(items=>{
   const link=el('a','btn secondary','View document');link.href=c.url;link.target='_blank';link.rel='noopener noreferrer';body.append(link);card.append(icon,body);credentialGrid.append(card);if(mouse.matches&&!preferReduced.matches)bindTilt(card);
  }
 }).catch(()=>{credentialGrid.textContent='Credentials could not be loaded. Please refresh.';});}
+
+// Lightweight visual enhancements. Only reveal content when it enters the viewport.
+if(!preferReduced.matches&&'IntersectionObserver' in window){
+ const observed=new WeakSet();
+ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in-view');observer.unobserve(e.target)}
+ }),{threshold:.07});
+ const enrich=()=>{
+  $$('.featured-card,.pillar,.project,.deploy-step,.language-card,.credential-card,.lab-notes article,.media-card,.section-head,.skills-photo-strip').forEach(node=>{
+   if(observed.has(node))return;
+   observed.add(node);
+   // Don't hide above-the-fold controls or thumbnails.
+   if(node.getBoundingClientRect().top<innerHeight*.88){node.classList.add('in-view');return}
+   node.classList.add('reveal');
+   const siblingIndex=Array.from(node.parentElement.children).indexOf(node);
+   node.style.setProperty('--reveal-delay',Math.min(siblingIndex%3,2)*70+'ms');
+   observer.observe(node);
+  });
+ };
+ enrich();contentPromise.then(()=>requestAnimationFrame(enrich)).catch(()=>{});
+}
+let scrollFrame=0;
+function updateScrollProgress(){
+ scrollFrame=0;
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.documentElement.style.setProperty('--scroll-progress',(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%');
+}
+function scheduleProgress(){if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScrollProgress)}
+window.addEventListener('scroll',scheduleProgress,{passive:true});
+window.addEventListener('resize',scheduleProgress,{passive:true});
+contentPromise.then(scheduleProgress).catch(()=>{});
+scheduleProgress();

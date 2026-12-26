@@ -38,3 +38,9 @@ Check the résumé and credential links before publication, because the website 
 - New WebP hero and featured artwork derived from the approved concept; project previews are illustrative, not live screenshots.
 - CSS floating effects and pointer-controlled 3D motion replace the full-page canvas animation. Touch effects and reduced-motion preferences are supported.
 - Responsive layouts and optimized WebP assets avoid extra libraries and compilation.
+
+## Visual refinement
+- Professional AI-assisted portrait retouch derived from the supplied portrait, with responsive WebP variants. Review likeness before publishing.
+- Added illustrative photography for web development, electronics and hosting; these are not photographs of personal equipment or live project screenshots.
+- Removed the requested Winter Internship experience and its specific certificate from the website; other professional roles, credentials and the supplied résumé PDF are unchanged.
+- Shared styles include responsive image cards, staggered viewport reveals, card depth, touch feedback and a scroll progress indicator. Animations respect reduced motion.

@@ -39,7 +39,7 @@ function createProject(p,index){
  const photo=el('img','project-photo');photo.alt='';photo.loading='lazy';photo.decoding='async';photo.width=640;photo.height=440;photo.src=new URL(p.image,siteRoot).href;photo.srcset=new URL(p.imageSmall,siteRoot).href+' 400w, '+photo.src+' 640w';photo.sizes='(max-width:600px) calc(100vw - 32px), (max-width:1020px) 47vw, (max-width:1500px) 31vw, 470px';art.append(photo);
  
  const window=el('div','mini-window'),bar=el('div','window-bar');[0,1,2].forEach(()=>bar.append(el('i')));
- bar.append(el('span','',new URL(p.url).host));window.append(bar);
+ const address=new URL(p.url);const addressLabel=el('span','',address.host+(address.pathname==='/'?'':address.pathname));addressLabel.setAttribute('title',address.href);bar.append(addressLabel);window.append(bar);
  const content=el('div','window-content');content.append(el('div','window-logo',p.initial));const title=el('div','window-text',p.name);title.append(el('small','',p.type));content.append(title);window.append(content);art.append(window);card.append(art);
  const body=el('div','project-body');body.append(el('div','project-type',p.type),el('h3','',p.name),el('p','',p.description));
  const actions=el('div','project-actions');const link=el('a','','Visit website');link.href=p.url;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label','Visit website for '+p.name);

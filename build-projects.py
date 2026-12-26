@@ -7,15 +7,20 @@ root=Path(__file__).resolve().parent
 data=json.loads((root/'content.json').read_text())['items']
 projects=[x for x in data if x['kind']=='project']
 certs=[x for x in data if x['kind']=='certificate']
+# Fail loudly if an archive index is accidentally replaced by a case-study file.
+for archive in ('index.html','projects/index.html'):
+    source=(root/archive).read_text()
+    if 'id="project-grid"' not in source:
+        raise SystemExit(f'{archive} is not a project archive. Restore the correct index.html before generating cards.')
 def e(s):return escape(str(s),quote=True)
 def render_project(p,i,base):
     # Pre-render every card, so the archive is available even offline and without JS.
-    src=base+p['image'];small=base+p['imageSmall'];host=urlsplit(p['url']).netloc
+    src=base+p['image'];small=base+p['imageSmall'];url=urlsplit(p['url']);host=url.netloc+(url.path if url.path!='/' else '')
     return (
       f'<article class="project tilt" data-categories="{e(" ".join(p["categories"]))}" data-slug="{e(p["slug"])}">'
       f'<div class="project-art" aria-hidden="true" style="--accent:{e(p["accent"])};--project-color:{e(p["color"])}">'
       f'<img class="project-photo" alt="" width="640" height="440" loading="lazy" decoding="async" src="{e(src)}" srcset="{e(small)} 400w, {e(src)} 640w" sizes="(max-width:600px) calc(100vw - 32px), (max-width:1020px) 47vw, (max-width:1500px) 31vw, 470px">'
-      f'<div class="mini-window"><div class="window-bar"><i></i><i></i><i></i><span>{e(host)}</span></div>'
+      f'<div class="mini-window"><div class="window-bar"><i></i><i></i><i></i><span title="{e(p["url"])}">{e(host)}</span></div>'
       f'<div class="window-content"><div class="window-logo">{e(p["initial"])}</div><div class="window-text">{e(p["name"])}<small>{e(p["type"])}</small></div></div></div></div>'
       f'<div class="project-body"><div class="project-type">{e(p["type"])}</div><h3>{e(p["name"])}</h3><p>{e(p["description"])}</p><div class="project-actions">'
       f'<a href="{e(p["url"])}" target="_blank" rel="noopener" aria-label="Visit website for {e(p["name"])}">Visit website</a>'

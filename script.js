@@ -40,7 +40,7 @@ function createProject(p,index){
  
  const window=el('div','mini-window'),bar=el('div','window-bar');[0,1,2].forEach(()=>bar.append(el('i')));
  const address=new URL(p.url);const addressLabel=el('span','',address.host+(address.pathname==='/'?'':address.pathname));addressLabel.setAttribute('title',address.href);bar.append(addressLabel);window.append(bar);
- const content=el('div','window-content');content.append(el('div','window-logo',p.initial));const title=el('div','window-text',p.name);title.append(el('small','',p.type));content.append(title);window.append(content);art.append(window);card.append(art);
+ art.append(window);card.append(art);
  const body=el('div','project-body');body.append(el('div','project-type',p.type),el('h3','',p.name),el('p','',p.description));
  const actions=el('div','project-actions');const link=el('a','','Visit website');link.href=p.url;link.target='_blank';link.rel='noopener';link.setAttribute('aria-label','Visit website for '+p.name);
  const detail=el('button','','Details');detail.type='button';detail.dataset.project=index;detail.setAttribute('aria-label','Read details about '+p.name);actions.append(link);if(p.repoUrl){const repoLink=el('a','','Repository');repoLink.href=p.repoUrl;repoLink.target='_blank';repoLink.rel='noopener';repoLink.setAttribute('aria-label','View source repository for '+p.name);actions.append(repoLink)}actions.append(detail);if(p.slug){const caseLink=el('a','','Project page');caseLink.href=pageUrl('projects/'+p.slug+'/index.html');actions.append(caseLink)}body.append(actions);card.append(body);return card;
@@ -83,7 +83,7 @@ const menu=$('.menu'),nav=$('#navlinks');
 function closeMenu(){if(!menu||!nav)return;menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');nav.classList.remove('open')}
 if(menu&&nav){
  menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(opened));menu.setAttribute('aria-label',opened?'Close navigation':'Open navigation')});
- $$('a',nav).forEach(a=>a.addEventListener('click',closeMenu));
+ nav.addEventListener('click',e=>{if(e.target.closest?.('a'))closeMenu()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menu.focus()}});
  document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
  const desktop=matchMedia('(min-width:1021px)');desktop.addEventListener?.('change',()=>{if(desktop.matches)closeMenu()});
@@ -105,7 +105,7 @@ $('#copy-email')?.addEventListener('click',async()=>{try{await navigator.clipboa
 
 
 
-if('IntersectionObserver' in window){
+if(!preferReduced.matches&&'IntersectionObserver' in window){
  const motionObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>target.classList.toggle('motion-paused',!isIntersecting)));
  $$('.hero-art,.gallery-hero-art,.hero-copy').forEach(node=>motionObserver.observe(node));
 }

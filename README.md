@@ -57,4 +57,10 @@ Check the résumé and credential links before publication, because the website 
 - All 12 project cards are pre-rendered on Home and Projects. Search and details use bundled local project metadata, so the archive no longer depends on a successful content.json fetch. New visits reset the search and category filter, and a missed scroll-reveal event will not leave a project card hidden.
 - All 12 project covers are actual desktop website screenshots captured on 26 December 2026. The featured cards and project archive use locally stored 400px and 640px WebP variants; individual project pages additionally offer a 1200px version. No external screenshot service or embedded live website is needed.
 - Restored the original TavCorp Certificate of Completion entry and document link; the removed Winter Internship experience entry remains removed.
-- To update the archive or credential list, edit content.json and run `python build-projects.py` before uploading (the script regenerates both HTML card lists and the embedded metadata). Add each new project's detail page and image variants separately.
+- To update the archive or credential list, maintain the HTML cards and embedded project metadata in the home and archive pages together with content.json. Add each new project's detail page and image variants separately. No Python tool is needed.
+
+## Final audit
+- Consolidated the latest routing, actual screenshots, gallery artwork and Japanese beginner label.
+- Fixed small-screen spacing, caption overlap risks, featured image source sizes and redundant hidden mockup markup.
+- Prioritized the main About and individual project screenshots while retaining lazy-loading for list images.
+- The desktop live site was checked before this release; local simulated functionality tests and asset/route checks are separate from full browser visual testing.

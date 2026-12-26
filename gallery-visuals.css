@@ -50,3 +50,7 @@
   border-left:6px solid currentColor;
 }
 .lab-photo img{display:block;aspect-ratio:1586/992;object-fit:contain}
+/* On phones keep the disclosure readable without hiding the prototype components. */
+@media(max-width:600px){
+ .lab-photo span{position:relative;display:block;left:auto;bottom:auto;max-width:none;border-radius:0;background:var(--white);border-bottom:1px solid var(--line);padding:8px 12px}
+}

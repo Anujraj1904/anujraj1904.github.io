@@ -538,3 +538,27 @@ html:has(dialog[open]){overflow:hidden}
 .case-project-visual img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:contain}
 .case-project-visual figcaption{position:relative;inset:auto;display:block;padding:8px 14px;border-radius:0;background:var(--white);border-top:1px solid var(--line)}
 @media(max-width:600px){.project-art{height:auto}.featured-card img{height:auto;max-height:180px;aspect-ratio:16/11}}
+
+/* Narrow-screen fit: allow intrinsic grid children and long URLs to shrink. */
+.gallery-hero-inner>*,.journey-grid>*,.language-card>div,.project-body,.case-study,.lab-grid>*{min-width:0}
+.project-actions>a,.project-actions>button{max-width:100%;overflow-wrap:anywhere}
+.featured-card img{min-width:0}
+.gallery-hero h1{overflow-wrap:break-word}
+@media(min-width:601px) and (max-width:800px){
+ .language-card{padding:14px;gap:10px}
+ .language-glyph{width:42px;height:42px;font-size:1.35rem}
+ .language-card h3{font-size:1.16rem}
+}
+@media(max-width:600px){
+ .language-card{padding:18px}
+ .project-actions{gap:5px 12px}
+ .gallery-hero .actions>.btn{max-width:100%;text-align:center}
+ .signal-flow div{font-size:.78rem;overflow-wrap:normal}
+ .footer{gap:14px}
+}
+@media(max-width:350px){
+ .language-card{padding:16px;gap:12px}
+ .contact-detail .copy-email{margin-left:0}
+ .sensor-status{padding:12px;gap:10px}
+ .signal-flow{gap:4px}
+}

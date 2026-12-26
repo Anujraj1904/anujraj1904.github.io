@@ -503,3 +503,38 @@ html:has(dialog[open]){overflow:hidden}
  .credential-card{padding:16px;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.js-ready .reveal:not(.in-view){opacity:1;translate:none;transform:none}}
+
+/* Portfolio cover art on dedicated project detail pages. */
+.case-project-visual{position:relative;overflow:hidden;margin:0;background:var(--mint)}
+.case-project-visual img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;transition:scale .55s cubic-bezier(.2,.7,.2,1)}
+.case-project-visual figcaption{position:absolute;bottom:12px;left:12px;padding:5px 10px;border-radius:6px;background:#fffdf4ed;color:var(--dark);font-size:.72rem}
+@media(hover:hover) and (pointer:fine){.case-project-visual:hover img{scale:1.025}}
+@media(max-width:600px){.case-project-visual img{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){.case-project-visual img{scale:1!important}}
+/* Project archive remains visible even if a viewport observer misses an entry. */
+.projects .project{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .project-in-view{animation:projectEnter .55s cubic-bezier(.2,.72,.2,1) both}
+ @keyframes projectEnter{from{opacity:.72;translate:0 12px}to{opacity:1;translate:0 0}}
+}
+/* Give each unique project cover more room while retaining its browser-window motif. */
+.project-art{height:clamp(165px,15vw,215px)}
+.project-art .mini-window{height:86px;left:14%;right:8%;bottom:-7px;padding-inline:10px}
+.project-art .window-content{padding-block:5px;gap:8px}
+.project-art .window-logo{width:31px;height:31px;font-size:.8rem}
+.project-art .window-text{font-size:.82rem}
+.project-art .window-text small{margin-top:2px}
+.project-art .window-bar{height:22px}
+@media(max-width:600px){.project-art{height:185px}}
+
+/* Real website previews: show the complete screenshot, not an illustration crop. */
+.project-art{height:auto;display:flex;flex-direction:column;background:#e8ede5}
+.project-art::before,.project-art::after{display:none}
+.project-art>.project-photo{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:contain;opacity:1;order:1}
+.project-art .mini-window,.project:hover .project-art .mini-window{position:relative;inset:auto;order:0;width:100%;height:auto;min-height:28px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--white);padding:0 10px;box-shadow:none;transform:none}
+.project-art .window-bar{height:28px;border:0}
+.project-art .window-content{display:none}
+.featured-card img{object-fit:contain;mix-blend-mode:normal;mask-image:none;-webkit-mask-image:none;align-self:center;padding:6px}
+.case-project-visual img{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:contain}
+.case-project-visual figcaption{position:relative;inset:auto;display:block;padding:8px 14px;border-radius:0;background:var(--white);border-top:1px solid var(--line)}
+@media(max-width:600px){.project-art{height:auto}.featured-card img{height:auto;max-height:180px;aspect-ratio:16/11}}

@@ -35,7 +35,7 @@ Check the résumé and credential links before publication, because the website 
 
 ## Responsive redesign
 - All 21 HTML documents retain their original relative routes, including the legacy gallery.html and twelve case-study pages.
-- New WebP hero and featured artwork derived from the approved concept; project previews are illustrative, not live screenshots.
+- New WebP hero and featured artwork derived from the approved concept; project previews have since been replaced with live website screenshots.
 - CSS floating effects and pointer-controlled 3D motion replace the full-page canvas animation. Touch effects and reduced-motion preferences are supported.
 - Responsive layouts and optimized WebP assets avoid extra libraries and compilation.
 
@@ -52,3 +52,9 @@ Check the résumé and credential links before publication, because the website 
 - Tightens contact and navigation spacing at narrow widths, fixes menu dismissal/keyboard focus and modal scrolling, and supports gallery media type handling for future images and videos.
 - Local static audit: 21 pages, 510 local references, 16 authored image elements; no missing files, missing anchors, duplicate IDs, incorrect srcset widths or missing image dimensions found.
 - JavaScript syntax checks passed. Simulated DOM interaction testing passed for all 21 pages with motion enabled and reduced-motion mode. Live browser rendering and Lighthouse measurements could not be completed in the available environment; please verify visually after deployment.
+
+## Complete project archive and restored credential
+- All 12 project cards are pre-rendered on Home and Projects. Search and details use bundled local project metadata, so the archive no longer depends on a successful content.json fetch. New visits reset the search and category filter, and a missed scroll-reveal event will not leave a project card hidden.
+- All 12 project covers are actual desktop website screenshots captured on 26 December 2026. The featured cards and project archive use locally stored 400px and 640px WebP variants; individual project pages additionally offer a 1200px version. No external screenshot service or embedded live website is needed.
+- Restored the original TavCorp Certificate of Completion entry and document link; the removed Winter Internship experience entry remains removed.
+- To update the archive or credential list, edit content.json and run `python build-projects.py` before uploading (the script regenerates both HTML card lists and the embedded metadata). Add each new project's detail page and image variants separately.
